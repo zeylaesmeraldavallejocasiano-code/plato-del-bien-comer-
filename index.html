@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Plato del Bien Comer Interactivo</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#56ab2f,#a8e063);
+    text-align:center;
+}
+
+h1{
+    color:white;
+    padding:20px;
+}
+
+svg{
+    width:500px;
+    max-width:95%;
+    margin-top:20px;
+}
+
+.sector{
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.sector:hover{
+    opacity:0.85;
+}
+
+.info{
+    margin:30px auto;
+    padding:25px;
+    width:85%;
+    max-width:750px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    min-height:170px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🥗 Plato del Bien Comer</h1>
+
+<svg viewBox="0 0 300 300">
+
+<!-- VERDURAS Y FRUTAS -->
+<path class="sector" fill="#2ecc71"
+d="M150 150 L150 10 A140 140 0 0 1 290 150 Z"
+onclick="mostrarInfo('verduras')" />
+
+<!-- Dibujos frutas -->
+<circle cx="210" cy="60" r="15" fill="red"/>
+<circle cx="240" cy="90" r="12" fill="orange"/>
+<circle cx="190" cy="100" r="14" fill="yellow"/>
+<circle cx="230" cy="120" r="13" fill="purple"/>
+<rect x="170" y="50" width="20" height="12" fill="green"/>
+
+<!-- CEREALES -->
+<path class="sector" fill="#f39c12"
+d="M150 150 L290 150 A140 140 0 0 1 150 290 Z"
+onclick="mostrarInfo('cereales')" />
+
+<!-- Dibujos cereales -->
+<rect x="200" y="200" width="40" height="20" fill="#d35400"/>
+<ellipse cx="230" cy="240" rx="25" ry="12" fill="#e67e22"/>
+<rect x="180" y="230" width="30" height="15" fill="#f1c40f"/>
+
+<!-- PROTEINAS -->
+<path class="sector" fill="#e74c3c"
+d="M150 150 L150 290 A140 140 0 0 1 150 10 Z"
+onclick="mostrarInfo('proteinas')" />
+
+<!-- Dibujos proteínas -->
+<ellipse cx="110" cy="210" rx="20" ry="12" fill="#c0392b"/>
+<circle cx="90" cy="240" r="12" fill="#8e44ad"/>
+<ellipse cx="120" cy="260" rx="18" ry="10" fill="#2c3e50"/>
+
+<!-- Centro -->
+<circle cx="150" cy="150" r="40" fill="white"/>
+<text x="150" y="145" text-anchor="middle" font-size="12" font-weight="bold">
+Plato del
+<tspan x="150" dy="15">Bien Comer</tspan>
+</text>
+
+</svg>
+
+<div class="info" id="info">
+✨ Haz clic en cada sección para ver su función en la alimentación.
+</div>
+
+<script>
+function mostrarInfo(seccion){
+
+let texto="";
+
+if(seccion==="verduras"){
+texto=`
+<h2 style="color:#27ae60;">🥦 Verduras y Frutas</h2>
+<p>Aportan vitaminas, minerales y antioxidantes que fortalecen el sistema inmunológico. 
+Contienen fibra que mejora la digestión y ayuda a prevenir enfermedades. 
+Deben consumirse en mayor cantidad todos los días.</p>`;
+}
+
+if(seccion==="cereales"){
+texto=`
+<h2 style="color:#e67e22;">🌾 Cereales</h2>
+<p>Son la principal fuente de energía gracias a los carbohidratos. 
+Permiten realizar actividades físicas y mentales. 
+Los integrales ayudan a la digestión.</p>`;
+}
+
+if(seccion==="proteinas"){
+texto=`
+<h2 style="color:#c0392b;">🍗 Proteínas</h2>
+<p>Ayudan al crecimiento y reparación de tejidos. 
+Aportan hierro y calcio importantes para músculos y huesos fuertes.</p>`;
+}
+
+document.getElementById("info").innerHTML=texto;
+}
+</script>
+
+</body>
+</html>
